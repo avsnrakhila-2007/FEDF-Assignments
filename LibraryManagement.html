@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Library Book Management</title>
+</head>
+<body>
+  <h2>Library Management (Promises)</h2>
+  <button onclick="getBooks()">Get Books</button>
+  <button onclick="addBook()">Add Book</button>
+  <button onclick="updateBook()">Update Book</button>
+  <button onclick="deleteBook()">Delete Book</button>
+  <div id="output"></div>
+
+<script>
+const BOOK_API = "https://jsonplaceholder.typicode.com/posts";
+
+function getBooks() {
+  fetch(BOOK_API)
+    .then(res => res.json())
+    .then(data => document.getElementById("output").innerText = JSON.stringify(data.slice(0,5), null, 2))
+    .catch(err => console.error(err));
+}
+
+function addBook() {
+  const book = { title: "New Book", body: "Author XYZ" };
+  fetch(BOOK_API, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(book)
+  })
+    .then(res => res.json())
+    .then(data => document.getElementById("output").innerText = "Added: " + JSON.stringify(data))
+    .catch(err => console.error(err));
+}
+
+function updateBook() {
+  const book = { title: "Updated Book" };
+  fetch(`${BOOK_API}/1`, {
+    method: "PUT",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(book)
+  })
+    .then(res => res.json())
+    .then(data => document.getElementById("output").innerText = "Updated: " + JSON.stringify(data))
+    .catch(err => console.error(err));
+}
+
+function deleteBook() {
+  fetch(`${BOOK_API}/1`, { method: "DELETE" })
+    .then(res => res.json())
+    .then(data => document.getElementById("output").innerText = "Deleted Book 1")
+    .catch(err => console.error(err));
+}
+</script>
+</body>
+</html>
